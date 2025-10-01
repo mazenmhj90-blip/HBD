@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy Birthday, My Love</title>
+    <meta name="description" content="A romantic, playful love letter that becomes a birthday surprise." />
+
+    <!-- Favicon: bordo heart -->
+    <link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="%23800020" d="M32 56s-4.8-4.33-10.39-9.14C14.4 40.78 8 35.19 8 27.78 8 21.28 13.28 16 19.78 16c3.86 0 7.34 1.84 9.55 4.7C31.99 17.84 35.46 16 39.32 16 45.82 16 51.1 21.28 51.1 27.78c0 7.41-6.4 13-13.62 19.08C36.8 51.67 32 56 32 56z"/></svg>' />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" defer></script>
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js" defer></script>
+
+    <!-- Scripts -->
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Gate: Closed letter question -->
+    <section id="page-gate" class="page">
+      <div class="gate">
+        <div class="envelope">
+          <div class="envelope__flap"></div>
+          <div class="envelope__paper"></div>
+          <div class="envelope__seal">💌</div>
+        </div>
+        <h2 class="gate__q">Bu mektubu açmak ister misin?😏</h2>
+        <div class="gate__actions">
+          <button id="btn-yes" class="btn-yes">Evet 💖</button>
+          <button id="btn-no" class="btn-no">Hayır 🙈</button>
+        </div>
+        
+      </div>
+    </section>
+    <!-- Floating particles (hearts & sparkles) -->
+    <div id="particles"></div>
+
+    <!-- Audio (starts on first interaction) -->
+    <audio id="bg-music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3df6a8e50f.mp3?filename=romantic-ambient-112191.mp3" preload="auto" loop></audio>
+
+    <!-- Page 1: Love Letter -->
+    <section id="page-letter" class="page">
+      <div class="paper">
+        <div class="paper__inner">
+          <h1 class="script-title">Cheeky Gülüm,</h1>
+          <p id="typewriter" class="typewriter"></p>
+          <p class="signature">Seni hep şakacı seviyorum,<br/>Ben</p>
+        </div>
+      </div>
+      <button id="btn-next" class="cta">Pasta seni bekliyor… hayal kırıklığına uğratma 🍰😉</button>
+    </section>
+
+    <!-- Page 2: Cake Builder -->
+    <section id="page-cake" class="page page--active">
+      <div class="stage">
+        <div class="plate"></div>
+        <div class="cake">
+          <div class="layer layer--base"></div>
+          <div class="layer layer--mid"></div>
+          <div class="layer layer--top"></div>
+          <div class="frosting">
+            <div class="frosting-drips"></div>
+          </div>
+
+          <div class="candles">
+            <!-- Candles created by JS -->
+          </div>
+
+          <div class="cake-number">20’nin Kraliçesi 👑</div>
+
+          <div class="decor decor--hearts"></div>
+          <div class="decor decor--stars"></div>
+          <div class="decor decor--cherries"></div>
+        </div>
+      </div>
+
+      <div id="wish" class="wish">Dileğini tut, tatlım🎂💖</div>
+    </section>
+
+    <!-- Page 3: Final Surprise -->
+    <section id="page-final" class="page">
+      <div class="final__content">
+        <div class="balloons">
+          <div class="balloon balloon--pink"></div>
+          <div class="balloon balloon--cream"></div>
+          <div class="balloon balloon--gold"></div>
+          <div class="balloon balloon--bordo"></div>
+        </div>
+        <h2 class="final__headline">Happy Birthday <span id="her-name">My Love</span>!</h2>
+        <p class="final__tag">This website is my love letter and my cake for you 💌</p>
+      </div>
+    </section>
+
+    <!-- Page 4: No-choice screen -->
+    <section id="page-no" class="page">
+      <div class="no__content">
+        <h2 class="no__title">Senin istediğin gibi değil😒</h2>
+        <p class="no__q">Son bir kez, mektubu okumak ister misin?</p>
+        <button id="btn-no-yes" class="no__cta" aria-label="Yes, show the letter">EVET 💖</button>
+      </div>
+    </section>
+  </body>
+  </html>
+
+

@@ -1,0 +1,200 @@
+/* Color palette */
+:root{
+  --bordo:#800020;
+  --pink:#f8c8dc;
+  --cream:#fff5e6;
+  --gold:#d4af37;
+  --ink:#433;
+  --paper:#fffaf3;
+  --shadow:0 10px 30px rgba(128,0,32,.20);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:'Quicksand',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 600px at -10% -20%, rgba(163,15,63,.08), #0000 40%),
+    radial-gradient(1200px 600px at 110% 120%, rgba(212,175,55,.09), #0000 42%),
+    linear-gradient(180deg,var(--cream),#ffffff);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;
+  background-image: radial-gradient(circle at 20px 20px, var(--pink) 2px, transparent 3px);
+  background-size: 32px 32px;}
+
+/* Particle layer */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+/* Pages */
+.page{position:relative;min-height:100dvh;padding:16px;display:none;align-items:center;justify-content:center;z-index:2}
+.page--active{display:flex}
+
+/* Gate */
+.gate{display:grid;place-items:center;gap:16px;text-align:center;position:relative}
+.envelope{position:relative;width:min(320px,70vw);height:min(200px,38vw);background:#f7e9df;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.envelope__flap{position:absolute;inset:0;background:linear-gradient(180deg,#f0d9ca,#e9c8b3);clip-path:polygon(0 0,100% 0,50% 60%)}
+.envelope__paper{position:absolute;left:6%;right:6%;top:18%;bottom:10%;background:var(--paper);border-radius:6px;box-shadow:inset 0 0 2px rgba(0,0,0,.06)}
+.envelope__seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:28px}
+.gate__q{font-family:'Great Vibes',cursive;font-size:clamp(26px,5.8vw,44px);color:var(--bordo);margin:8px 0 0}
+.gate__actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-yes,.btn-no{border:none;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+.btn-yes{background:linear-gradient(135deg,var(--bordo),#a30f3f);color:white;box-shadow:var(--shadow)}
+.btn-no{background:#f7e4ec;color:#5a2b3a;box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.btn-yes:hover{transform:translateY(-1px)}
+.btn-no:hover{transform:translateY(-1px)}
+.btn-yes:focus-visible,.btn-no:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Cute cat that hides No */
+/* (Cat and rope removed at user's request) */
+
+/* Love letter styling */
+.paper{
+  width:min(920px,92vw);
+  background:var(--paper);
+  box-shadow:0 20px 60px rgba(0,0,0,.12), inset 0 0 2px rgba(0,0,0,.05);
+  border-radius:12px;
+  position:relative;
+  border:1px solid rgba(212,175,55,.25);
+}
+.paper:before{
+  content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;
+  background:repeating-linear-gradient(#0000, #0000 34px, rgba(128,0,32,.06) 35px);
+}
+.paper__inner{padding:40px 28px 68px;}
+.script-title{font-family:'Great Vibes','Parisienne',cursive;font-size:clamp(32px,6vw,56px);color:var(--bordo);margin:0 0 16px}
+.typewriter{font-family:'Parisienne','Great Vibes',cursive;font-size:clamp(18px,3.8vw,28px);line-height:1.8;white-space:pre-wrap;min-height:9ch}
+.signature{font-family:'Great Vibes',cursive;font-size:clamp(22px,5vw,36px);margin-top:24px;color:#7a4b57}
+
+.cta{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--bordo),#a30f3f);
+  color:white;border:none;border-radius:999px;padding:14px 22px;font-weight:600;letter-spacing:.3px;
+  box-shadow:var(--shadow);
+  cursor:pointer;transition:transform .2s ease, box-shadow .2s ease;z-index:3
+}
+.cta:hover{transform:translateX(-50%) scale(1.03);box-shadow:0 10px 28px rgba(128,0,32,.45)}
+.cta:active{transform:translateX(-50%) scale(.98)}
+.cta:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Stage for cake */
+.stage{width:min(1000px,95vw);height:min(70vh,640px);position:relative;display:flex;align-items:flex-end;justify-content:center}
+.plate{position:absolute;bottom:4%;width:min(78%,680px);height:32px;border-radius:20px;background:radial-gradient(ellipse at 50% 10%, #eee,#dcdcdc 60%, #cfcfcf);
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,.25))}
+.cake{position:absolute;bottom:10%;display:grid;place-items:center;width:min(60%,520px)}
+.layer{width:100%;border-radius:18px;box-shadow:inset 0 -6px rgba(0,0,0,.06), 0 12px 18px rgba(0,0,0,.12)}
+.layer--base,.layer--mid,.layer--top{position:relative}
+.layer--base:after,.layer--mid:after,.layer--top:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 20px rgba(128,0,32,.16);pointer-events:none}
+.layer--base{height:120px;background:linear-gradient(#f6d6e6,#f0c2d9);position:relative;overflow:hidden}
+.layer--mid{height:100px;margin-top:-14px;background:linear-gradient(#ffe6ef,#f8c8dc);position:relative;overflow:hidden}
+.layer--top{height:80px;margin-top:-14px;background:linear-gradient(#fff5e6,#ffe6ef);position:relative;overflow:hidden}
+/* subtle cake texture */
+.layer:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%, rgba(255,255,255,.35), #0000 35%),
+  radial-gradient(circle at 70% 60%, rgba(255,255,255,.25), #0000 40%),
+  radial-gradient(circle at 40% 80%, rgba(255,255,255,.2), #0000 45%)}
+.frosting{width:106%;height:30px;margin-top:-12px;border-radius:16px;background:linear-gradient(135deg,#fff,#fff5e6);box-shadow:0 8px 16px rgba(0,0,0,.08);position:relative}
+.frosting-drips{position:absolute;left:2%;right:2%;top:18px;height:24px}
+.frosting-drips:before,.frosting-drips:after{content:"";position:absolute;top:0;width:18%;height:24px;background:linear-gradient(180deg,#fff,#ffdfe9);border-bottom-left-radius:10px;border-bottom-right-radius:10px;box-shadow:inset 0 -4px rgba(0,0,0,.05)}
+.frosting-drips:before{left:8%;height:28px}
+.frosting-drips:after{left:58%}
+.frosting-drips i{position:absolute;display:block;width:12%;height:22px;background:linear-gradient(180deg,#fff,#ffe6ef);border-bottom-left-radius:10px;border-bottom-right-radius:10px;left:30%}
+
+.candles{position:absolute;top:-42px;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;justify-content:center;max-width:100%}
+.candle{width:16px;height:56px;background:repeating-linear-gradient(135deg, var(--bordo) 0 10px, #a3173e 10px 20px);border-radius:6px;position:relative;box-shadow:0 6px 12px rgba(0,0,0,.25);cursor:pointer}
+.candle:after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.28),#0000 40%);pointer-events:none}
+.candle:before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-8px;width:6px;height:10px;background:#333;border-radius:2px}
+.candle .wax-top{position:absolute;top:-2px;left:1px;right:1px;height:8px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#fff5f7,#f8c8dc);opacity:.9}
+.candle .wax-drip{position:absolute;width:4px;height:10px;left:50%;transform:translateX(-50%);top:8px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#fff5f7,#f6d6e6)}
+.flame{position:absolute;left:50%;transform:translateX(-50%);top:-22px;width:14px;height:22px;border-radius:10px 10px 10px 10px;
+  background:radial-gradient(circle at 50% 30%, #fffbc8, #ffd166 60%, #ff9f1c 80%);
+  filter:drop-shadow(0 0 8px rgba(255,180,80,.9));opacity:0;transition:opacity .25s ease}
+.flame.is-on{opacity:1}
+/* flame gentle glow */
+.candle .flame.is-on{animation:flamePulse 1.4s ease-in-out infinite}
+@keyframes flamePulse{0%,100%{filter:drop-shadow(0 0 6px rgba(255,200,120,.9))}50%{filter:drop-shadow(0 0 14px rgba(255,200,120,1))}}
+
+/* Soft vignette lighting around stage */
+.stage:before{content:"";position:absolute;inset:-6%;border-radius:24px;background:radial-gradient(ellipse at 50% 60%, rgba(255,255,255,.75), rgba(255,255,255,.0) 60%),
+  radial-gradient(ellipse at 50% 60%, rgba(128,0,32,.12), rgba(0,0,0,0) 65%);pointer-events:none;}
+
+/* Smoke puffs */
+.smoke{position:absolute;left:50%;top:-28px;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#ddd,#bbb);opacity:0;pointer-events:none}
+
+/* Romantic bordo number on cake */
+.cake-number{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%) scale(var(--cake-scale,1));font-family:'Great Vibes',cursive;color:var(--bordo);
+  width:100%; max-width:100%; padding:0 2%; text-align:center; white-space:nowrap !important; overflow:hidden; text-overflow:clip;
+  font-size:clamp(22px,5vw,60px); font-weight:700; letter-spacing:0.3px; line-height:1.01; text-rendering:optimizeLegibility;
+  text-shadow:0 8px 22px rgba(128,0,32,.35), 0 0 0 6px rgba(255,255,255,.35), 0 0 24px rgba(128,0,32,.25);
+  -webkit-text-stroke: 1.5px rgba(128,0,32,.22)}
+@media (max-width:420px){
+  .cake-number{transform:translate(-50%,-56%) scale(var(--cake-scale,1)); font-size:clamp(20px,5.4vw,54px)}
+}
+
+/* Icing/embossed effect */
+.cake-number:before{content:"";position:absolute;inset:-6px;filter:blur(6px);border-radius:16px;box-shadow:0 0 30px rgba(128,0,32,.25)}
+
+.decor{position:absolute;inset:0;pointer-events:none}
+.decor--hearts:before,.decor--stars:before,.decor--cherries:before{content:""}
+/* Falling decor chips */
+.chip{position:absolute;width:16px;height:16px;opacity:0}
+.chip-heart{background:var(--pink);transform:rotate(45deg);border-radius:4px}
+.chip-heart:before,.chip-heart:after{content:"";position:absolute;width:100%;height:100%;background:var(--pink);border-radius:50%}
+.chip-heart:before{left:-50%}
+.chip-heart:after{top:-50%}
+.chip-star{background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.chip-cherry{background:#e25; border-radius:50%; box-shadow:inset -3px -3px rgba(0,0,0,.08)}
+
+#wish{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);
+  background:rgba(255,255,255,.85);backdrop-filter:blur(4px);
+  color:var(--bordo);padding:10px 16px;border-radius:999px;font-weight:700;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+
+/* Final page */
+.final__content{width:min(1000px,92vw);text-align:center}
+.final__headline{font-family:'Great Vibes',cursive;font-size:clamp(36px,8vw,80px);color:var(--bordo);text-shadow:0 4px 18px rgba(163,15,63,.25)}
+.final__tag{font-size:clamp(16px,3.6vw,22px);color:#6a3a46;margin-top:8px}
+
+.balloons{position:relative;height:30vh;min-height:200px;margin-bottom:12px;overflow:visible}
+.balloon{position:absolute;bottom:-20%;width:50px;height:70px;border-radius:60% 60% 60% 60%;box-shadow:inset -6px -10px rgba(0,0,0,.08);animation:float 6s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;width:2px;height:40px;background:#888}
+.balloon--pink{left:10%;background:var(--pink)}
+.balloon--cream{left:35%;background:var(--cream)}
+.balloon--gold{left:60%;background:linear-gradient(135deg,#f8e18e,var(--gold))}
+.balloon--bordo{left:80%;background:var(--bordo)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* Responsive tweaks */
+@media (max-width:600px){
+  .candles{gap:8px}
+  .candle{width:12px;height:44px}
+  .candle.candle--number{height:60px}
+  .candle__digit{padding:4px 6px;min-width:28px}
+  .flame{width:12px;height:18px;top:-18px}
+  .paper__inner{padding:28px 18px 72px}
+  .gate__q{margin-top:4px}
+  /* Make the cake shorter on phones */
+  .stage{height:min(56vh,520px)}
+  .cake{bottom:8%}
+  .layer--base{height:90px}
+  .layer--mid{height:74px;margin-top:-12px}
+  .layer--top{height:58px;margin-top:-12px}
+  .frosting{height:24px;margin-top:-10px}
+}
+
+@media (min-width:1100px){
+  .paper{border-radius:14px}
+  .final__content{padding-bottom:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *, *:before, *:after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+}
+
+/* No-choice page */
+.no__content{display:grid;gap:18px;text-align:center}
+.no__title{font-family:'Quicksand',sans-serif;font-weight:900;letter-spacing:1px;font-size:clamp(32px,9vw,72px);color:var(--bordo)}
+.no__q{font-family:'Great Vibes',cursive;font-size:clamp(26px,7vw,56px);color:#5a2b3a}
+.no__cta{border:none;border-radius:999px;padding:18px 30px;font-weight:900;font-size:clamp(18px,4.5vw,28px);letter-spacing:.6px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--bordo),#a30f3f);box-shadow:var(--shadow)}
+.no__cta:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+
